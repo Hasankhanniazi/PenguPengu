@@ -11,11 +11,13 @@ permissions:
   pages: write
   id-token: write
 
-# Deliberately no concurrency group: each commit gets its own run.
-# A newer push must not cancel or replace an earlier deployment run.
-
 jobs:
   deploy:
+    # GitHub Pages accepts only one active deployment at a time.
+    # Queue deployments instead of letting them collide; never cancel an active deploy.
+    concurrency:
+      group: pengupengu-github-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
