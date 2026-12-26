@@ -1,6 +1,25 @@
 // PenguPengu homepage prototype. Nothing here contacts a server.
 const $ = (id) => document.getElementById(id);
 const input = $('q'), clear = $('clear'), results = $('results');
+const menuToggle = $('menu-toggle'), menuPanel = $('menu-panel');
+
+function closeMenu() {
+  menuPanel.hidden = true;
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Open menu');
+}
+menuToggle.addEventListener('click', () => {
+  const opening = menuPanel.hidden;
+  menuPanel.hidden = !opening;
+  menuToggle.setAttribute('aria-expanded', String(opening));
+  menuToggle.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
+});
+document.addEventListener('click', (event) => {
+  if (!menuPanel.hidden && !event.target.closest('.site-nav')) closeMenu();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenu();
+});
 
 function show(query) {
   results.hidden = !query;
@@ -41,6 +60,9 @@ for (const id of ['home', 'back']) {
   });
 }
 document.querySelectorAll('[data-open]').forEach((button) => {
-  button.addEventListener('click', () => $(button.dataset.open).showModal());
+  button.addEventListener('click', () => {
+    closeMenu();
+    $(button.dataset.open).showModal();
+  });
 });
 fromAddress();
