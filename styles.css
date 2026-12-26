@@ -14,9 +14,10 @@ header{width:100%;height:64px}
 .menu-divider{height:1px;margin:7px 4px;background:var(--border)}
 .theme-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 7px;font-size:14px}
 .theme-control select{max-width:132px;min-width:0;padding:7px 25px 7px 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font:13px Arial,Helvetica,sans-serif}
-main{width:min(100% - 32px,584px);min-height:calc(100dvh - 64px);margin:0 auto;display:flex;flex-direction:column;justify-content:center;text-align:center}
-h1{margin:0 0 2px;line-height:0}
-.wordmark{display:block;width:min(100%,270px);height:auto;margin:0 auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+main{width:min(100% - 32px,584px);min-height:100dvh;margin:-64px auto 0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{margin:0;line-height:0}
+.wordmark-frame{display:block;position:relative;overflow:hidden;width:min(100%,270px);height:44px;margin:0 auto}
+.wordmark{display:block;width:100%;height:auto;margin:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
 :root[data-theme="dark"] .wordmark{filter:brightness(1.16) contrast(1.07) saturate(1.18)}
 .about-penguin{display:block;width:min(100%,220px);height:auto;margin:0 auto 16px;border-radius:8px}
 #search{width:100%;margin:0 auto}
@@ -38,4 +39,4 @@ dialog h2{margin:0 0 12px;color:var(--text);font-size:20px;font-weight:500}
 dialog p{line-height:1.6}
 .dialog-close{min-height:38px;padding:0 18px;border:1px solid var(--border);border-radius:6px;background:var(--hover);color:var(--text);font:14px Arial,Helvetica,sans-serif;cursor:pointer}
 dialog::backdrop{background:rgba(32,33,36,.35)}
-@media(max-width:480px){.site-nav{padding:8px 10px}.menu-panel{right:10px;top:52px}main{min-height:calc(100dvh - 64px)}.wordmark{width:min(100%,245px)}.field{padding-left:16px}}
+@media(max-width:480px){.site-nav{padding:8px 10px}.menu-panel{right:10px;top:52px}.wordmark-frame{height:40px}.wordmark{width:100%}.field{padding-left:16px}}
