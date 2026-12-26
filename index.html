@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PenguPengu Search</title>
+<meta name="claude:search" content="A prototype homepage for PenguPengu Search, a privacy-first, family-friendly search engine, with an ocean island penguin scene. Visitors can type a query and see a placeholder results view.">
+<meta name="description" content="Search with curiosity.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="peng" viewBox="0 0 60 80">
+    <g fill="#F39A42"><ellipse cx="20" cy="76" rx="11" ry="4"/><ellipse cx="40" cy="76" rx="11" ry="4"/></g>
+    <path fill="#183C4B" d="M30 2C13 2 9 19 9 34 1 45 0 57 4 60c3 1 5-4 7-8 0 15 7 24 19 24s19-9 19-24c2 4 4 9 7 8 4-3 3-15-5-26C51 19 47 2 30 2Z"/>
+    <path fill="#fff" d="M30 19c-4-7-15-6-15 4 0 6 2 8 1 14-4 8-5 17-1 25 6 13 24 13 30 0 4-8 3-17-1-25-1-6 1-8 1-14 0-10-11-11-15-4Z"/>
+    <g fill="#183C4B"><circle cx="22" cy="24" r="3"/><circle cx="38" cy="24" r="3"/></g>
+    <g fill="#fff"><circle cx="23" cy="23" r="1"/><circle cx="39" cy="23" r="1"/></g>
+    <path fill="#F39A42" d="M23 30q7-5 14 0-3 8-7 8t-7-8Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav aria-label="Site">
+    <button type="button" data-open="about">About</button>
+    <button type="button" data-open="privacy">Privacy</button>
+    <button type="button" data-open="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <h1><a href="#" id="home"><svg viewBox="0 0 60 80" aria-hidden="true"><use href="#peng"/></svg><span>PenguPengu</span></a></h1>
+  <p id="tagline">Search with curiosity.</p>
+  <form id="search" role="search">
+    <div class="field">
+      <input id="q" type="search" aria-label="Search PenguPengu" placeholder="What are you curious about?" autocomplete="off" enterkeyhint="search" maxlength="200">
+      <button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <button type="submit" class="go">Search</button>
+  </form>
+  <section id="results" aria-live="polite" hidden>
+    <h2></h2>
+    <p>PenguPengu can’t show results yet. This is a design preview, and our own search index hasn’t been built.</p>
+    <a href="#" id="back">Back to the homepage</a>
+  </section>
+</main>
+
+<svg class="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Penguins gathered on a small green island in a calm ocean">
+  <g class="cloud" fill="var(--cloud)"><path d="M430 90q5-25 32-18 18-26 43-2 30-3 27 20Z"/><path d="M700 65q6-18 26-12 16-18 32 2 20 0 17 10Z"/></g>
+  <path fill="var(--sea1)" d="M0 150q150-14 300 0t300 0 300 0 300 0v190H0Z"/>
+  <path fill="var(--sea2)" d="M0 215q100-16 200 0t200 0 200 0 200 0 200 0 200 0v125H0Z"/>
+  <path fill="#E9D9B0" d="M390 278q40-60 130-62 80-30 170-6 100 5 125 68-200 34-425 0Z"/>
+  <path fill="var(--land)" d="M415 265q35-47 108-48 77-30 164-6 79 4 103 54-188 22-375 0Z"/>
+  <g fill="#7D949C"><path d="M430 270q8-35 35-30t28 34Z"/><path d="M745 268q10-24 27-18t17 26Z"/></g>
+  <g stroke="#3F7F5A" stroke-width="5" stroke-linecap="round" fill="none"><path d="M735 225q-4-20-16-28M737 225q0-25 4-36M740 225q8-18 20-24"/></g>
+  <use href="#peng" x="480" y="152" width="66" height="88"/>
+  <use href="#peng" x="556" y="134" width="84" height="112"/>
+  <path fill="#F39A42" d="M577 185q21 9 43 0l-2 10q-10 4-18 3l3 22-12-2-3-21-10-3Z"/>
+  <use href="#peng" x="637" y="187" width="42" height="56"/>
+  <use href="#peng" x="668" y="160" width="62" height="82" transform="rotate(8 699 240)"/>
+  <path class="waves" fill="var(--sea3)" d="M-100 285q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v60H-100Z"/>
+</svg>
+
+<footer><p>A first design preview. Search isn’t working yet.</p></footer>
+
+<dialog id="about" aria-labelledby="about-t">
+  <h2 id="about-t">About PenguPengu</h2>
+  <p>PenguPengu is an independent search engine in the making, designed to be friendly for families and careful with privacy. We plan to build our own search index.</p>
+  <form method="dialog"><button class="go">Close</button></form>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-t">
+  <h2 id="privacy-t">Privacy in this preview</h2>
+  <p>This page has no trackers or analytics and does not send your search anywhere. Your search words can appear in this browser’s address bar and history.</p>
+  <form method="dialog"><button class="go">Close</button></form>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-t">
+  <h2 id="settings-t">Settings</h2>
+  <label><input type="checkbox" id="motion"> Moving waves</label>
+  <form method="dialog"><button class="go">Close</button></form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
