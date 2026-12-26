@@ -2,7 +2,7 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#202124;--ink:#e8eaed;--text:#e8eaed;--muted:#bdc1c6;--border:#5f6368;--hover:#3c4043;--surface:#292a2d;--shadow:0 4px 18px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;transition:background .15s,color .15s}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;transition:background .15s,color .15s}
 header{width:100%;height:64px}
 .site-nav{position:relative;display:flex;justify-content:flex-end;align-items:center;padding:10px 24px;z-index:5}
 .menu-toggle{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
@@ -14,7 +14,7 @@ header{width:100%;height:64px}
 .menu-divider{height:1px;margin:7px 4px;background:var(--border)}
 .theme-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 7px;font-size:14px}
 .theme-control select{max-width:132px;min-width:0;padding:7px 25px 7px 9px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font:13px Arial,Helvetica,sans-serif}
-main{width:min(100% - 32px,584px);min-height:100dvh;margin:-64px auto 0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+main{width:min(100% - 32px,584px);min-height:100svh;margin:-64px auto 0;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .hero-content{position:relative;width:100%;transform:translateY(-66px)}
 h1{position:relative;margin:0;line-height:0}
 .wordmark-frame{display:block;position:relative;top:-13px;overflow:hidden;width:min(100%,270px);height:44px;margin:0 auto}
