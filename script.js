@@ -1,7 +1,9 @@
-// PenguPengu homepage prototype. Nothing here contacts a server.
+// PenguPengu homepage prototype. No search query is sent to a server yet.
 const $ = (id) => document.getElementById(id);
 const input = $('q'), clear = $('clear'), results = $('results');
 const menuToggle = $('menu-toggle'), menuPanel = $('menu-panel');
+const themeSelect = $('theme-select');
+const pageTitle = 'PenguPengu - Web Search';
 
 function closeMenu() {
   menuPanel.hidden = true;
@@ -21,12 +23,25 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu();
 });
 
+function applyTheme(theme) {
+  // "System default" is intentionally the clean white/light appearance.
+  const selected = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = selected;
+  themeSelect.value = theme;
+  try { localStorage.setItem('pengupengu-theme', theme); } catch {}
+}
+let savedTheme = 'system';
+try { savedTheme = localStorage.getItem('pengupengu-theme') || 'system'; } catch {}
+if (!['light', 'dark', 'system'].includes(savedTheme)) savedTheme = 'system';
+applyTheme(savedTheme);
+themeSelect.addEventListener('change', () => applyTheme(themeSelect.value));
+
 function show(query) {
   results.hidden = !query;
   results.querySelector('h2').textContent = query ? `You searched for “${query}”` : '';
   input.value = query;
   clear.hidden = !query;
-  document.title = query ? `${query} – PenguPengu Search` : 'PenguPengu Search';
+  document.title = pageTitle;
 }
 function fromAddress() {
   let query = '';
