@@ -67,7 +67,7 @@ function reset() {
 }
 clear.addEventListener('click', reset);
 input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); reset(); } });
-for (const id of ['home', 'back']) {
+for (const id of ['back']) {
   $(id).addEventListener('click', (e) => {
     e.preventDefault();
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
