@@ -13,7 +13,6 @@ permissions:
 
 jobs:
   deploy:
-    # GitHub Pages accepts only one active deployment at a time.
     # Queue deployments instead of letting them collide; never cancel an active deploy.
     concurrency:
       group: pengupengu-github-pages
@@ -31,6 +30,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
