@@ -2,125 +2,19 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-27",
   "entries": [
-    {
-      "name": "Wikipedia",
-      "url": "https://www.wikipedia.org/",
-      "aliases": [
-        "wiki",
-        "wikipedia encyclopedia"
-      ],
-      "description": "Visit the Wikipedia homepage."
-    },
-    {
-      "name": "Google",
-      "url": "https://www.google.com/",
-      "aliases": [
-        "google search",
-        "google search engine"
-      ],
-      "description": "Visit the Google homepage."
-    },
-    {
-      "name": "YouTube",
-      "url": "https://www.youtube.com/",
-      "aliases": [
-        "youtube videos"
-      ],
-      "description": "Visit the YouTube homepage."
-    },
-    {
-      "name": "CBR",
-      "url": "https://www.cbr.com/",
-      "aliases": [
-        "comic book resources",
-        "cbr comics"
-      ],
-      "description": "Visit the CBR homepage."
-    },
-    {
-      "name": "IGN",
-      "url": "https://www.ign.com/",
-      "aliases": [
-        "ign entertainment",
-        "ign gaming"
-      ],
-      "description": "Visit the IGN homepage."
-    },
-    {
-      "name": "ComicBook.com",
-      "url": "https://comicbook.com/",
-      "aliases": [
-        "comicbook",
-        "comic book"
-      ],
-      "description": "Visit the ComicBook.com homepage."
-    },
-    {
-      "name": "Screen Rant",
-      "url": "https://screenrant.com/",
-      "aliases": [
-        "screenrant"
-      ],
-      "description": "Visit the Screen Rant homepage."
-    },
-    {
-      "name": "Game Rant",
-      "url": "https://gamerant.com/",
-      "aliases": [
-        "gamerant"
-      ],
-      "description": "Visit the Game Rant homepage."
-    },
-    {
-      "name": "Anime Corner",
-      "url": "https://animecorner.me/",
-      "aliases": [
-        "animecorner"
-      ],
-      "description": "Visit the Anime Corner homepage."
-    },
-    {
-      "name": "Anime Trending",
-      "url": "https://www.animetrending.com/",
-      "aliases": [
-        "animetrending"
-      ],
-      "description": "Visit the Anime Trending homepage."
-    },
-    {
-      "name": "Fiction Horizon",
-      "url": "https://fictionhorizon.com/",
-      "aliases": [
-        "fictionhorizon"
-      ],
-      "description": "Visit the Fiction Horizon homepage."
-    },
-    {
-      "name": "MyAnimeList",
-      "url": "https://myanimelist.net/",
-      "aliases": [
-        "my anime list",
-        "mal"
-      ],
-      "description": "Visit the MyAnimeList homepage."
-    },
-    {
-      "name": "Loox Media Grab",
-      "url": "https://looxmediagrab.com/",
-      "aliases": [
-        "loox",
-        "loox media grab"
-      ],
-      "description": "Visit the Loox Media Grab homepage."
-    },
-    {
-      "name": "Comic Realm Reports",
-      "url": "https://comicrealmreports.blogspot.com/",
-      "aliases": [
-        "comic realm",
-        "comicrealmreports"
-      ],
-      "description": "Visit the Comic Realm Reports homepage."
-    }
+    {"name":"Wikipedia","url":"https://www.wikipedia.org/","aliases":["wiki","wikipedia encyclopedia"],"description":"Wikipedia is a free online encyclopedia created and edited by volunteers, with articles covering a wide range of topics."},
+    {"name":"Google","url":"https://www.google.com/","aliases":["google search","google search engine"],"description":"Google Search helps you find websites, information, images, videos and answers from across the web."},
+    {"name":"YouTube","url":"https://www.youtube.com/","aliases":["youtube videos"],"description":"YouTube is a video-sharing platform where people watch, publish and discover videos, music, tutorials and more."},
+    {"name":"CBR","url":"https://www.cbr.com/","aliases":["comic book resources","cbr comics"],"description":"CBR publishes entertainment news, features and reviews covering comic books, superheroes, movies, television and gaming."},
+    {"name":"IGN","url":"https://www.ign.com/","aliases":["ign entertainment","ign gaming"],"description":"IGN covers video games, entertainment, movies, television, reviews, previews and industry news."},
+    {"name":"ComicBook.com","url":"https://comicbook.com/","aliases":["comicbook","comic book"],"description":"ComicBook.com covers comic books, superhero entertainment, movies, television, anime and gaming news."},
+    {"name":"Screen Rant","url":"https://screenrant.com/","aliases":["screenrant"],"description":"Screen Rant publishes news, features and analysis about movies, television, streaming and popular culture."},
+    {"name":"Game Rant","url":"https://gamerant.com/","aliases":["gamerant"],"description":"Game Rant covers video games with news, guides, reviews, features and entertainment coverage."},
+    {"name":"Anime Corner","url":"https://animecorner.me/","aliases":["animecorner"],"description":"Anime Corner publishes anime news, seasonal rankings, features and coverage of Japanese animation."},
+    {"name":"Anime Trending","url":"https://www.animetrending.com/","aliases":["animetrending"],"description":"Anime Trending features seasonal anime charts, polls, rankings and community-focused anime coverage."},
+    {"name":"Fiction Horizon","url":"https://fictionhorizon.com/","aliases":["fictionhorizon"],"description":"Fiction Horizon publishes explainers, guides and articles about movies, television, anime and fictional universes."},
+    {"name":"MyAnimeList","url":"https://myanimelist.net/","aliases":["my anime list","mal"],"description":"MyAnimeList is an anime and manga community for tracking, rating and discovering series and connecting with fans."},
+    {"name":"Loox Media Grab","url":"https://looxmediagrab.com/","aliases":["loox","loox media grab"],"description":"Loox Media Grab provides online tools and guides for downloading publicly accessible media from supported social platforms."},
+    {"name":"Comic Realm Reports","url":"https://comicrealmreports.blogspot.com/","aliases":["comic realm","comicrealmreports"],"description":"Comic Realm Reports is an independent blog covering comic-book topics and related entertainment."}
   ]
 }
