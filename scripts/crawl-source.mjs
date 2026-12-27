@@ -109,7 +109,7 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     return { status: "blocked", reason: gate.reason, robots, pages: [], quarantined: [], visited: 0 };
   }
 
-  const delaySeconds = Math.max(MIN_DELAY_SECONDS, Number(robots.crawlDelay) || 0);
+  const robotsText = options.robotsText ?? robots.robotsText ?? "";\n  const delaySeconds = Math.max(MIN_DELAY_SECONDS, Number(robots.crawlDelay) || 0);
   const wait = options.wait || (ms => new Promise(resolve => setTimeout(resolve, ms)));
   const queue = [base.href];
   const queued = new Set(queue);
@@ -157,7 +157,7 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
 
     const metadata = metadataFromHtml(html, current);
     const article = isArticlePage(html, current, metadata.description);
-    if (article && metadata.title && metadata.url.startsWith(base.origin)) {
+    let canonicalOrigin = "";\n    try { canonicalOrigin = new URL(metadata.url).origin; } catch { /* Invalid canonical URL. */ }\n    if (article && metadata.title && canonicalOrigin === base.origin) {
       const safety = safetyReview(metadata.title, metadata.description);
       const record = {
         title: metadata.title,
