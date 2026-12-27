@@ -159,7 +159,8 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     const metadata = metadataFromHtml(html, current);
     const article = isArticlePage(html, current, metadata.description);
     let canonicalOrigin = "";
-    try { canonicalOrigin = new URL(metadata.url).origin; } catch { /* Invalid canonical URL. */ }\n    if (article && metadata.title && canonicalOrigin === base.origin) {
+    try { canonicalOrigin = new URL(metadata.url).origin; } catch { /* Invalid canonical URL. */ }
+    if (article && metadata.title && canonicalOrigin === base.origin) {
       const safety = safetyReview(metadata.title, metadata.description);
       const record = {
         title: metadata.title,
