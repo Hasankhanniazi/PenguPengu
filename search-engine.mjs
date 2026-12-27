@@ -51,3 +51,17 @@ export function searchDocuments(documents, query, limit = 20) {
   }
   return ranked.sort((a,b) => b.score-a.score || a.title.localeCompare(b.title)).slice(0, Math.max(1,limit));
 }
+
+export function searchWebsiteDirectory(entries, query, limit = 10) {
+  if (!Array.isArray(entries) || !tokenize(query).length) return [];
+  const documents = entries.map(entry => ({
+    title: entry.name,
+    url: entry.url,
+    source: entry.name,
+    description: entry.description || ("Visit the " + entry.name + " homepage."),
+    keywords: Array.isArray(entry.aliases) ? entry.aliases : [],
+    safe: true,
+    resultType: "homepage"
+  }));
+  return searchDocuments(documents, query, limit).map(result => ({ ...result, resultType: "homepage" }));
+}
