@@ -1,4 +1,4 @@
-import { searchDocuments, searchWebsiteDirectory } from "./search-engine.mjs";
+import { searchAll } from "./search-engine.mjs";
 const $ = id => document.getElementById(id);
 const input=$("q"), clear=$("clear"), resultsList=$("results-list"), resultsStatus=$("results-status");
 const menuToggle=$("menu-toggle"), menuPanel=$("menu-panel"), themeSelect=$("theme-select");
@@ -14,10 +14,7 @@ function applyTheme(theme){const actual=theme==="dark"?"dark":"light";document.d
 let savedTheme="system";try{savedTheme=localStorage.getItem("pengupengu-theme")||"system";}catch{}
 if(!["light","dark","system"].includes(savedTheme))savedTheme="system";
 applyTheme(savedTheme);if(themeSelect)themeSelect.addEventListener("change",()=>applyTheme(themeSelect.value));
-function faviconFor(url){
- const origin=new URL(url).origin;
- return origin+"/favicon.ico";
-}
+function faviconFor(url){return new URL(url).origin+"/favicon.ico";}
 function renderResults(query){
  if(!isResultsPage)return;
  resultsList.replaceChildren();
@@ -25,12 +22,9 @@ function renderResults(query){
  if(indexState==="error"){resultsStatus.textContent="We couldn't load the search index. Please try again later.";return;}
  if(!query){resultsStatus.textContent="Enter a search to explore PenguPengu.";return;}
  if(searchIndex.length===0&&websiteDirectory.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
- const pageMatches=searchDocuments(searchIndex,query,20);
- const homepageMatches=searchWebsiteDirectory(websiteDirectory,query,10);
- const seen=new Set();
- const matches=[...homepageMatches,...pageMatches].filter(match=>{const parsed=new URL(match.url);const key=parsed.origin+parsed.pathname; if(seen.has(key))return false;seen.add(key);return true;}).slice(0,20);
+ const matches=searchAll(searchIndex,websiteDirectory,query,20);
  if(!matches.length){resultsStatus.textContent="No matching pages were found in our current index. Try different words.";return;}
-resultsStatus.textContent="";
+ resultsStatus.textContent="";
  for(const match of matches){
   const item=document.createElement("li");item.className="search-result";
   const identity=document.createElement("div");identity.className="result-identity";
@@ -43,9 +37,9 @@ resultsStatus.textContent="";
   const address=document.createElement("span");address.className="result-url";address.textContent=new URL(match.url).hostname+" › "+new URL(match.url).pathname.replace(/\/$/,"");
   site.append(name,address);identity.append(site);
   const title=document.createElement("a");title.className="result-title";title.href=match.url;title.target="_self";title.textContent=match.title;
-  const snippet=document.createElement("p");snippet.className="result-snippet";snippet.textContent=match.snippet;
-  if(match.resultType==="homepage"){const label=document.createElement("span");label.className="homepage-result-label";label.textContent="Website homepage";item.append(identity,title,label,snippet);}
-  else item.append(identity,title,snippet);
+  const snippet=document.createElement("p");snippet.className="result-snippet";snippet.textContent=match.snippet||match.description||"";
+  if(match.resultType==="homepage"){const label=document.createElement("span");label.className="homepage-result-label";label.textContent="Website homepage";item.append(identity,title,label);if(snippet.textContent)item.append(snippet);}
+  else {item.append(identity,title);if(snippet.textContent)item.append(snippet);}
   resultsList.append(item);
  }
 }
