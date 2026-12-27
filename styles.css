@@ -117,3 +117,33 @@ dialog::backdrop{background:rgba(32,33,36,.35)}
  .results-page .results-main{padding-top:8px}
  .results-page .search-result{padding-bottom:13px;margin-bottom:13px}
 }
+
+
+/* Mobile results alignment: keep results directly below the search field. */
+@media(max-width:650px){
+ .results-page .results-main{
+  display:block;
+  min-height:0;
+  justify-content:initial;
+  text-align:left;
+  padding-top:4px;
+ }
+ .results-page .results-list{margin-top:0}
+ .results-page .results-header{
+  grid-template-rows:32px 46px;
+  row-gap:10px;
+  padding-top:10px;
+  padding-bottom:10px;
+ }
+ .results-page .small-brand{
+  width:132px;
+  height:32px;
+  flex:none;
+  align-self:center;
+ }
+ .results-page .small-brand img{
+  width:132px;
+  top:-30px;
+  left:0;
+ }
+}
