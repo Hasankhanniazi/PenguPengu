@@ -4,8 +4,6 @@ run-name: PenguPengu — ${{ github.event_name }} — ${{ github.ref_name }}
 on:
   push:
     branches: ["main"]
-    paths-ignore:
-      - ".github/workflows/search-tests.yml"
   pull_request:
   workflow_dispatch:
     inputs:
