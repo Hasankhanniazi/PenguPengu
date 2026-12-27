@@ -2,9 +2,12 @@ name: Prepare PenguPengu Favicons
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/prepare-favicons.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate:
@@ -58,6 +61,19 @@ jobs:
 
           print("Generated favicon files from the original Penguinlogo.png without cropping or recolouring.")
           PY
+
+      - name: Save the approved 512px icon to the repository
+        run: |
+          cp favicon-preview/icon-512.png icon-512.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-512.png
+          if git diff --cached --quiet; then
+            echo "icon-512.png is already up to date."
+          else
+            git commit -m "Add PenguPengu 512px app icon"
+            git push
+          fi
 
       - name: Upload preview files for review
         uses: actions/upload-artifact@v4
