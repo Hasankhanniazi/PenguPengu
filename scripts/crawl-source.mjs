@@ -68,10 +68,10 @@ function canonicalKey(value) {
 }
 function hasNoIndexDirective(html, headers) {
   const header = headers?.get?.("x-robots-tag") || "";
-  const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
-  const meta = metaTags.filter(tag => /name\\s*=\\s*(['"])(robots|googlebot)\\1/i.test(tag))
-    .map(tag => tag.match(/content\\s*=\\s*(['"])(.*?)\\1/i)?.[2] || "").join(",");
-  return /\\b(noindex|none)\\b/i.test(header + "," + meta);
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+  const meta = metaTags.filter(tag => /name\s*=\s*(['"])(robots|googlebot)\1/i.test(tag))
+    .map(tag => tag.match(/content\s*=\s*(['"])(.*?)\1/i)?.[2] || "").join(",");
+  return /\b(noindex|none)\b/i.test(header + "," + meta);
 }
 
 function safetyReview(title, description, html) {
@@ -79,7 +79,7 @@ function safetyReview(title, description, html) {
   const visibleText = cleanText(html).toLowerCase();
   const metadata = (title + " " + description).toLowerCase();
   const patterns = [
-    /\\b(porn|pornographic|xxx|hentai|nude|nudity|sexually explicit|explicit sex|adult video|sex toy|escort service)\\b/i
+    /\b(porn|pornographic|xxx|hentai|nude|nudity|sexually explicit|explicit sex|adult video|sex toy|escort service)\b/i
   ];
   return patterns.some(pattern => pattern.test(metadata) || pattern.test(visibleText))
     ? { safe: false, reason: "possible-explicit-adult-content" }
