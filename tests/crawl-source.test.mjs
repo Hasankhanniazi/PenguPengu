@@ -98,3 +98,47 @@ test("does not collect pages marked noindex by X-Robots-Tag", async () => {
   });
   assert.equal(result.collected, 0);
 });
+
+
+test("does not follow links on pages marked nofollow", async () => {
+  const html = '<title>Landing</title><meta name="robots" content="index,nofollow"><article></article><a href="/articles/private">Private</a>';
+  const requested = [];
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 10 }, {
+    robotsResult,
+    fetchImpl: async url => {
+      requested.push(url);
+      return { ok: true, status: 200, headers: { get: key => key === "content-type" ? "text/html" : null }, text: async () => html };
+    },
+    wait: async () => {}
+  });
+  assert.equal(result.visited, 1);
+  assert.deepEqual(requested, ["https://example.test/"]);
+});
+
+test("skips a redirect without abandoning other queued same-origin pages", async () => {
+  const root = '<title>Home</title><a href="/redirect">Redirect</a><a href="/articles/valid">Valid article</a>';
+  const article = '<title>Valid article</title><meta property="og:type" content="article"><article></article>';
+  const requested = [];
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 10 }, {
+    robotsResult,
+    fetchImpl: async url => {
+      requested.push(url);
+      if (url.endsWith("/redirect")) return { ok: false, status: 302, headers: { get: () => null }, text: async () => "" };
+      return { ok: true, status: 200, headers: { get: key => key === "content-type" ? "text/html" : null }, text: async () => url.endsWith("/articles/valid") ? article : root };
+    },
+    wait: async () => {}
+  });
+  assert.ok(requested.includes("https://example.test/articles/valid"));
+  assert.equal(result.collected, 1);
+  assert.equal(result.stoppedReason, null);
+});
+
+test("does not index a page whose canonical URL points to another page", async () => {
+  const html = '<title>Duplicate article</title><link rel="canonical" href="/articles/original"><meta property="og:type" content="article"><article></article>';
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 10 }, {
+    robotsResult,
+    fetchImpl: async () => ({ ok: true, status: 200, headers: { get: key => key === "content-type" ? "text/html" : null }, text: async () => html }),
+    wait: async () => {}
+  });
+  assert.equal(result.collected, 0);
+});
