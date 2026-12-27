@@ -38,8 +38,8 @@ function renderResults(query){
   site.append(name,address);identity.append(site);
   const title=document.createElement("a");title.className="result-title";title.href=match.url;title.target="_self";title.textContent=match.title;
   const snippet=document.createElement("p");snippet.className="result-snippet";snippet.textContent=match.snippet||match.description||"";
-  if(match.resultType==="homepage"){const label=document.createElement("span");label.className="homepage-result-label";label.textContent="Website homepage";item.append(identity,title,label);if(snippet.textContent)item.append(snippet);}
-  else {item.append(identity,title);if(snippet.textContent)item.append(snippet);}
+  item.append(identity,title);
+  if(snippet.textContent)item.append(snippet);
   resultsList.append(item);
  }
 }
