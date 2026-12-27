@@ -39,7 +39,7 @@ function renderResults(query){
   const name=document.createElement("span");name.className="result-source";name.textContent=match.source||new URL(match.url).hostname;
   const address=document.createElement("span");address.className="result-url";address.textContent=new URL(match.url).hostname+" › "+new URL(match.url).pathname.replace(/\/$/,"");
   site.append(name,address);identity.append(site);
-  const title=document.createElement("a");title.className="result-title";title.href=match.url;title.textContent=match.title;
+  const title=document.createElement("a");title.className="result-title";title.href=match.url;title.target="_self";title.textContent=match.title;
   const snippet=document.createElement("p");snippet.className="result-snippet";snippet.textContent=match.snippet;
   item.append(identity,title,snippet);resultsList.append(item);
  }
