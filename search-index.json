@@ -1,6 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": null,
-  "documentCount": 0,
-  "documents": []
+  "generatedAt": "2026-12-27T15:30:56.509Z",
+  "documentCount": 1,
+  "documents": [
+    {
+      "title": "LOOX Media Grab | Free Public Video & Image Downloaders",
+      "url": "https://looxmediagrab.com/",
+      "source": "Loox Media Grab",
+      "description": "Find downloaders for Instagram Reels, Facebook, TikTok, Pinterest, X, Likee, YouTube and RuTube. Browse platform guides and media search tools with LOOX Media Grab.",
+      "keywords": [],
+      "safe": true
+    }
+  ]
 }
