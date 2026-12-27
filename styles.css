@@ -147,3 +147,25 @@ dialog::backdrop{background:rgba(32,33,36,.35)}
   left:0;
  }
 }
+
+
+/* Final mobile brand sizing and true header-area centering. */
+@media(max-width:650px){
+ .results-page .results-header{
+  grid-template-rows:40px 46px;
+  row-gap:12px;
+  padding-top:14px;
+  padding-bottom:10px;
+ }
+ .results-page .small-brand{
+  width:150px;
+  height:40px;
+  justify-self:center;
+  align-self:center;
+ }
+ .results-page .small-brand img{
+  width:150px;
+  top:-34px;
+  left:0;
+ }
+}
