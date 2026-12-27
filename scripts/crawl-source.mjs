@@ -66,10 +66,22 @@ function canonicalKey(value) {
   });
   return url.href.replace(/\/$/, "");
 }
-function safetyReview(title, description) {
-  const text = (title + " " + description).toLowerCase();
-  const patterns = [/\b(porn|pornographic|xxx|explicit sex|hentai uncensored)\b/i];
-  return patterns.some(pattern => pattern.test(text))
+function hasNoIndexDirective(html, headers) {
+  const header = headers?.get?.("x-robots-tag") || "";
+  const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const meta = metaTags.filter(tag => /name\\s*=\\s*(['"])(robots|googlebot)\\1/i.test(tag))
+    .map(tag => tag.match(/content\\s*=\\s*(['"])(.*?)\\1/i)?.[2] || "").join(",");
+  return /\\b(noindex|none)\\b/i.test(header + "," + meta);
+}
+
+function safetyReview(title, description, html) {
+  // Inspect visible text for screening only; do not store full page text.
+  const visibleText = cleanText(html).toLowerCase();
+  const metadata = (title + " " + description).toLowerCase();
+  const patterns = [
+    /\\b(porn|pornographic|xxx|hentai|nude|nudity|sexually explicit|explicit sex|adult video|sex toy|escort service)\\b/i
+  ];
+  return patterns.some(pattern => pattern.test(metadata) || pattern.test(visibleText))
     ? { safe: false, reason: "possible-explicit-adult-content" }
     : { safe: true, reason: null };
 }
