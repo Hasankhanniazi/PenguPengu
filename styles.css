@@ -239,3 +239,5 @@ dialog::backdrop{background:rgba(32,33,36,.35)}
     text-align: left;
   }
 }
+
+.homepage-result-label{display:inline-block;margin:2px 0 5px;padding:2px 7px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:11px;line-height:1.4}
