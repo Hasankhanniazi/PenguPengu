@@ -9,9 +9,12 @@ function validDocument(document) {
   if (!document || document.safe !== true || typeof document.title !== "string" || !document.title.trim()) return false;
   try { const url = new URL(document.url); return url.protocol === "https:" || url.protocol === "http:"; } catch { return false; }
 }
+function canonicalUrl(value) {
+  try { const url = new URL(value); url.hash = ""; return url.href.replace(/\/$/, ""); } catch { return ""; }
+}
 export function createSnippet(document, query, maxLength = 190) {
   const source = String(document.description || document.content || "").replace(/\s+/g, " ").trim();
-  if (!source) return "Open this page to read more.";
+  if (!source) return "";
   const normalized = normalizeText(source), terms = tokenize(query);
   let position = -1;
   for (const term of terms) { const found = normalized.indexOf(term); if (found >= 0 && (position < 0 || found < position)) position = found; }
@@ -26,9 +29,8 @@ export function searchDocuments(documents, query, limit = 20) {
   const phrase = normalizeText(query), seenUrls = new Set(), ranked = [];
   for (const document of documents) {
     if (!validDocument(document)) continue;
-    let canonical;
-    try { const parsed = new URL(document.url); parsed.hash = ""; canonical = parsed.href.replace(/\/$/, ""); } catch { continue; }
-    if (seenUrls.has(canonical)) continue;
+    const canonical = canonicalUrl(document.url);
+    if (!canonical || seenUrls.has(canonical)) continue;
     seenUrls.add(canonical);
     const title = normalizeText(document.title), description = normalizeText(document.description || "");
     const keywords = normalizeText(Array.isArray(document.keywords) ? document.keywords.join(" ") : "");
@@ -51,17 +53,41 @@ export function searchDocuments(documents, query, limit = 20) {
   }
   return ranked.sort((a,b) => b.score-a.score || a.title.localeCompare(b.title)).slice(0, Math.max(1,limit));
 }
-
 export function searchWebsiteDirectory(entries, query, limit = 10) {
   if (!Array.isArray(entries) || !tokenize(query).length) return [];
   const documents = entries.map(entry => ({
     title: entry.name,
     url: entry.url,
     source: entry.name,
-    description: entry.description || ("Visit the " + entry.name + " homepage."),
+    description: entry.description || "",
     keywords: Array.isArray(entry.aliases) ? entry.aliases : [],
     safe: true,
     resultType: "homepage"
   }));
   return searchDocuments(documents, query, limit).map(result => ({ ...result, resultType: "homepage" }));
+}
+export function searchAll(documents, entries, query, limit = 20) {
+  const pages = searchDocuments(documents, query, limit);
+  const homepages = searchWebsiteDirectory(entries, query, limit);
+  const merged = new Map();
+  for (const page of pages) merged.set(canonicalUrl(page.url), page);
+  for (const homepage of homepages) {
+    const key = canonicalUrl(homepage.url);
+    const page = merged.get(key);
+    if (page) {
+      merged.set(key, {
+        ...homepage,
+        ...page,
+        resultType: "homepage",
+        score: Math.max(page.score, homepage.score),
+        snippet: page.snippet || homepage.snippet,
+        description: page.description || homepage.description
+      });
+    } else {
+      merged.set(key, homepage);
+    }
+  }
+  return [...merged.values()]
+    .sort((a,b) => b.score-a.score || a.title.localeCompare(b.title))
+    .slice(0, Math.max(1, limit));
 }
