@@ -54,7 +54,6 @@ jobs:
                   output / "favicon.ico",
                   format="ICO",
                   sizes=[(size, size) for size in ico_sizes],
-                  append_images=[resized(size) for size in ico_sizes[1:]],
               )
 
           print("Generated favicon files from the original Penguinlogo.png without cropping or recolouring.")
