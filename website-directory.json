@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27",
+  "entries": [
+    {
+      "name": "Wikipedia",
+      "url": "https://www.wikipedia.org/",
+      "aliases": [
+        "wiki",
+        "wikipedia encyclopedia"
+      ],
+      "description": "Visit the Wikipedia homepage."
+    },
+    {
+      "name": "Google",
+      "url": "https://www.google.com/",
+      "aliases": [
+        "google search",
+        "google search engine"
+      ],
+      "description": "Visit the Google homepage."
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/",
+      "aliases": [
+        "youtube videos"
+      ],
+      "description": "Visit the YouTube homepage."
+    },
+    {
+      "name": "CBR",
+      "url": "https://www.cbr.com/",
+      "aliases": [
+        "comic book resources",
+        "cbr comics"
+      ],
+      "description": "Visit the CBR homepage."
+    },
+    {
+      "name": "IGN",
+      "url": "https://www.ign.com/",
+      "aliases": [
+        "ign entertainment",
+        "ign gaming"
+      ],
+      "description": "Visit the IGN homepage."
+    },
+    {
+      "name": "ComicBook.com",
+      "url": "https://comicbook.com/",
+      "aliases": [
+        "comicbook",
+        "comic book"
+      ],
+      "description": "Visit the ComicBook.com homepage."
+    },
+    {
+      "name": "Screen Rant",
+      "url": "https://screenrant.com/",
+      "aliases": [
+        "screenrant"
+      ],
+      "description": "Visit the Screen Rant homepage."
+    },
+    {
+      "name": "Game Rant",
+      "url": "https://gamerant.com/",
+      "aliases": [
+        "gamerant"
+      ],
+      "description": "Visit the Game Rant homepage."
+    },
+    {
+      "name": "Anime Corner",
+      "url": "https://animecorner.me/",
+      "aliases": [
+        "animecorner"
+      ],
+      "description": "Visit the Anime Corner homepage."
+    },
+    {
+      "name": "Anime Trending",
+      "url": "https://www.animetrending.com/",
+      "aliases": [
+        "animetrending"
+      ],
+      "description": "Visit the Anime Trending homepage."
+    },
+    {
+      "name": "Fiction Horizon",
+      "url": "https://fictionhorizon.com/",
+      "aliases": [
+        "fictionhorizon"
+      ],
+      "description": "Visit the Fiction Horizon homepage."
+    },
+    {
+      "name": "MyAnimeList",
+      "url": "https://myanimelist.net/",
+      "aliases": [
+        "my anime list",
+        "mal"
+      ],
+      "description": "Visit the MyAnimeList homepage."
+    },
+    {
+      "name": "Loox Media Grab",
+      "url": "https://looxmediagrab.com/",
+      "aliases": [
+        "loox",
+        "loox media grab"
+      ],
+      "description": "Visit the Loox Media Grab homepage."
+    },
+    {
+      "name": "Comic Realm Reports",
+      "url": "https://comicrealmreports.blogspot.com/",
+      "aliases": [
+        "comic realm",
+        "comicrealmreports"
+      ],
+      "description": "Visit the Comic Realm Reports homepage."
+    }
+  ]
+}
