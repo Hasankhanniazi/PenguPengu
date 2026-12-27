@@ -14,13 +14,13 @@ let savedTheme="system";try{savedTheme=localStorage.getItem("pengupengu-theme")|
 if(!["light","dark","system"].includes(savedTheme))savedTheme="system";
 applyTheme(savedTheme);themeSelect.addEventListener("change",()=>applyTheme(themeSelect.value));
 function renderResults(query){
- results.hidden=!query;resultsHeading.textContent=query?\`Results for “\${query}”\`:"";resultsList.replaceChildren();clear.hidden=!query;document.title=pageTitle;if(!query)return;
+ results.hidden=!query;resultsHeading.textContent=query?`Results for “${query}”`:"";resultsList.replaceChildren();clear.hidden=!query;document.title=pageTitle;if(!query)return;
  if(indexState==="loading"){resultsStatus.textContent="Loading PenguPengu's search index…";return;}
  if(indexState==="error"){resultsStatus.textContent="We couldn't load the search index. Please try again later.";return;}
  if(searchIndex.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
  const matches=searchDocuments(searchIndex,query,20);
  if(!matches.length){resultsStatus.textContent="No matching pages were found in our current index. Try different words.";return;}
- resultsStatus.textContent=\`\${matches.length} result\${matches.length===1?"":"s"} from PenguPengu's current index.\`;
+ resultsStatus.textContent=`${matches.length} result${matches.length===1?"":"s"} from PenguPengu's current index.`;
  for(const match of matches){
   const item=document.createElement("li");item.className="search-result";
   const title=document.createElement("a");title.className="result-title";title.href=match.url;title.target="_blank";title.rel="noopener noreferrer";title.textContent=match.title;
@@ -30,7 +30,7 @@ function renderResults(query){
  }
 }
 async function loadSearchIndex(){
- try{const response=await fetch("./search-index.json",{cache:"no-cache"});if(!response.ok)throw new Error(\`Index request failed: \${response.status}\`);const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.documents))throw new Error("Unsupported search index format");searchIndex=data.documents;indexState="ready";}
+ try{const response=await fetch("./search-index.json",{cache:"no-cache"});if(!response.ok)throw new Error(`Index request failed: ${response.status}`);const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.documents))throw new Error("Unsupported search index format");searchIndex=data.documents;indexState="ready";}
  catch(error){console.error("PenguPengu search index:",error);indexState="error";}
  if(input.value.trim())renderResults(input.value.trim());
 }
