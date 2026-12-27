@@ -55,7 +55,7 @@ if(input&&clear){
  clear.hidden=!input.value;
  input.addEventListener("input",()=>{clear.hidden=!input.value;});
  clear.addEventListener("click",()=>{input.value="";clear.hidden=true;input.focus();});
- if(isResultsPage){$("search").addEventListener("submit",event=>{event.preventDefault();const value=input.value.trim().slice(0,200);if(value)location.href="results.html?q="+encodeURIComponent(value);});}
+ if(isResultsPage){$("search").addEventListener("submit",event=>{event.preventDefault();const value=input.value.trim().slice(0,200);if(value)location.href="results.html?rev=mobile-logo-3&q="+encodeURIComponent(value);});}
 }
 document.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>{closeMenu();$(button.dataset.open)?.showModal();}));
 loadSearchIndex();
