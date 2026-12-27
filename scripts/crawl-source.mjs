@@ -157,7 +157,6 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     if (html.length > MAX_HTML_BYTES) continue;
 
     const metadata = metadataFromHtml(html, current);
-    const responseRobots = response.headers?.get?.("x-robots-tag") || "";
     // A source's noindex/none instruction is respected even if robots.txt allows fetching.
     if (hasNoIndexDirective(html, response.headers)) continue;
     const article = isArticlePage(html, current, metadata.description);
