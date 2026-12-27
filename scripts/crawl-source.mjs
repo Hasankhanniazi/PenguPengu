@@ -41,7 +41,8 @@ function getCanonical(html, fallback) {
 }
 function extractLinks(html, baseUrl, origin) {
   const links = [];
-  for (const match of html.matchAll(/<a\b[^>]*href\s*=\s*(['"])(.*?)\1/gi)) {
+  for (const match of html.matchAll(/<a\b[^>]*href\s*=\s*(['"])(.*?)\1[^>]*>/gi)) {
+    if (/\brel\s*=\s*(['"])[^'"]*\bnofollow\b/i.test(match[0])) continue;
     try {
       const url = new URL(decodeEntities(match[2]), baseUrl);
       if (url.origin !== origin || !["http:", "https:"].includes(url.protocol)) continue;
