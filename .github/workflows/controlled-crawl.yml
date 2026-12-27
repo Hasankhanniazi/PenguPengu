@@ -1,0 +1,35 @@
+name: PenguPengu Controlled Crawl
+on:
+  workflow_dispatch:
+    inputs:
+      source_id:
+        description: Approved source ID from config/source-registry.json
+        required: true
+        type: string
+      max_pages:
+        description: Maximum pages to visit (hard-capped by registry at 100)
+        required: true
+        default: "5"
+        type: string
+permissions:
+  contents: read
+  actions: write
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run controlled crawl
+        run: node scripts/run-crawl.mjs "${{ inputs.source_id }}" "${{ inputs.max_pages }}"
+      - name: Upload review-only crawl output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pengupengu-crawl-review
+          path: crawl-output/
+          if-no-files-found: ignore
+          retention-days: 7
