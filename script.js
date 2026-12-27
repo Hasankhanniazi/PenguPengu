@@ -1,4 +1,4 @@
-import { searchAll } from "./search-engine.mjs";
+import { searchAll } from "./search-engine.mjs?v=unified-search-2";
 const $ = id => document.getElementById(id);
 const input=$("q"), clear=$("clear"), resultsList=$("results-list"), resultsStatus=$("results-status");
 const menuToggle=$("menu-toggle"), menuPanel=$("menu-panel"), themeSelect=$("theme-select");
