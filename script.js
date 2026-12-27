@@ -27,7 +27,7 @@ function renderResults(query){
  if(searchIndex.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
  const matches=searchDocuments(searchIndex,query,20);
  if(!matches.length){resultsStatus.textContent="No matching pages were found in our current index. Try different words.";return;}
- resultsStatus.textContent=`${matches.length} result${matches.length===1?"":"s"} from PenguPengu's current index.`;
+resultsStatus.textContent="";
  for(const match of matches){
   const item=document.createElement("li");item.className="search-result";
   const identity=document.createElement("div");identity.className="result-identity";
