@@ -24,7 +24,7 @@ function renderResults(query){
  if(indexState==="loading"){resultsStatus.textContent="Loading PenguPengu's search index…";return;}
  if(indexState==="error"){resultsStatus.textContent="We couldn't load the search index. Please try again later.";return;}
  if(!query){resultsStatus.textContent="Enter a search to explore PenguPengu.";return;}
- if(searchIndex.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
+ if(searchIndex.length===0&&websiteDirectory.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
  const pageMatches=searchDocuments(searchIndex,query,20);
  const homepageMatches=searchWebsiteDirectory(websiteDirectory,query,10);
  const seen=new Set();
