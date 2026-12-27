@@ -51,8 +51,12 @@ test("source registry is valid and contains all eleven candidates", async () => 
   assert.equal(registry.experiment.maximumApprovedPages, 100);
 });
 
-test("Wikipedia remains explicitly excluded and no candidate is pre-approved", async () => {
+test("Wikipedia remains excluded and only the narrowly scoped Loox homepage is approved", async () => {
   const registry = JSON.parse(await readFile(new URL("../config/source-registry.json", import.meta.url), "utf8"));
   assert.ok(registry.excludedSources.some(source => source.name === "Wikipedia"));
-  assert.ok(registry.sources.every(source => source.approvalStatus !== "approved"));
+  const approved = registry.sources.filter(source => source.approvalStatus === "approved");
+  assert.deepEqual(approved.map(source => source.id), ["loox-media-grab"]);
+  assert.equal(approved[0].crawlMode, "homepage-metadata-only");
+  assert.equal(approved[0].url, "https://looxmediagrab.com/");
+  assert.equal(approved[0].ownerPermission, "confirmed-by-user");
 });
