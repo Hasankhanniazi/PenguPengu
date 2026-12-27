@@ -180,8 +180,9 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     const metadata = metadataFromHtml(html, current);
     // A source's noindex/none instruction is respected even if robots.txt allows fetching.
     if (hasNoIndexDirective(html, response.headers)) continue;
-    const article = isArticlePage(html, current, metadata.description);
-    const followLinks = !hasNoFollowDirective(html, response.headers);
+    const homepageOnly = source.crawlMode === "homepage-metadata-only";
+    const article = homepageOnly || isArticlePage(html, current, metadata.description);
+    const followLinks = !homepageOnly && !hasNoFollowDirective(html, response.headers);
     let canonicalOrigin = "";
     try { canonicalOrigin = new URL(metadata.url).origin; } catch { /* Invalid canonical URL. */ }
     if (article && metadata.title && canonicalOrigin === base.origin && canonicalKey(metadata.url) === canonicalKey(current) && !pages.some(page => canonicalKey(page.url) === canonicalKey(metadata.url))) {
