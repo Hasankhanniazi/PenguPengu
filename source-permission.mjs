@@ -17,7 +17,7 @@ function parseRobotsTxt(text = "") {
   let group = null;
   let hasDirective = false;
 
-  for (const rawLine of String(text).split(/\\r?\\n/)) {
+  for (const rawLine of String(text).split(/\r?\n/)) {
     const line = rawLine.replace(/#.*$/, "").trim();
     if (!line) continue;
     const colon = line.indexOf(":");
