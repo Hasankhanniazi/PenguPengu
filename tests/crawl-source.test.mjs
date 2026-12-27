@@ -1,4 +1,4 @@
-import test from "node:test";
+// Controlled crawler safety regression tests.\nimport test from "node:test";
 import assert from "node:assert/strict";
 import { crawlApprovedSource } from "../scripts/crawl-source.mjs";
 
