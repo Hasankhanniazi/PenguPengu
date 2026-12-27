@@ -125,8 +125,8 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     if (visited.has(key)) continue;
     visited.add(key);
 
-    const rule = evaluateRobotsTxt(options.robotsText || "", current, USER_AGENT);
-    if (options.robotsText && !rule.allowed) continue;
+    const rule = evaluateRobotsTxt(robotsText, current, USER_AGENT);
+    if (!rule.allowed) continue;
 
     const elapsed = Date.now() - lastRequestAt;
     if (lastRequestAt && elapsed < delaySeconds * 1000) await wait(delaySeconds * 1000 - elapsed);

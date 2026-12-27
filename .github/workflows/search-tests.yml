@@ -1,20 +1,184 @@
-name: PenguPengu Search Tests
+name: PenguPengu Main Workflow
+run-name: PenguPengu — ${{ github.event_name }} — ${{ github.ref_name }}
+
 on:
   push:
     branches: ["main"]
-    paths: ["search-engine.mjs","source-permission.mjs","config/**","scripts/**","tests/**",".github/workflows/search-tests.yml"]
   pull_request:
-    paths: ["search-engine.mjs","source-permission.mjs","scripts/**","tests/**",".github/workflows/search-tests.yml"]
   workflow_dispatch:
+    inputs:
+      task:
+        description: Optional manual task
+        required: true
+        type: choice
+        default: checks
+        options:
+          - checks
+          - deploy
+          - robots
+          - crawl
+          - favicon
+      source_id:
+        description: Approved source ID (required only for crawl)
+        required: false
+        type: string
+      max_pages:
+        description: Maximum pages (hard-capped by registry and 100)
+        required: false
+        default: "5"
+        type: string
+
 permissions:
   contents: read
+
 jobs:
-  test:
+  tests:
+    name: "1. Tests — search, source permissions and crawler"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run search-engine and source-permission tests
+      - name: Run complete test suite
         run: node --test tests/*.test.mjs
+
+  deploy:
+    name: "2. Deploy website to GitHub Pages"
+    needs: tests
+    if: needs.tests.result == 'success' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'deploy'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pengupengu-github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  robots-preflight:
+    name: "3. Robots.txt preflight (manual)"
+    needs: tests
+    if: needs.tests.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.task == 'robots'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check robots.txt for owner-authorised candidates
+        run: node scripts/source-robots-preflight.mjs
+
+  controlled-crawl:
+    name: "4. Controlled crawl (manual and approval-gated)"
+    needs: tests
+    if: needs.tests.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.task == 'crawl'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run controlled crawl
+        env:
+          SOURCE_ID: ${{ inputs.source_id }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: |
+          if [ -z "$SOURCE_ID" ]; then
+            echo "A source_id is required for the crawl task."
+            exit 2
+          fi
+          node scripts/run-crawl.mjs "$SOURCE_ID" "$MAX_PAGES"
+      - name: Upload review-only crawl output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pengupengu-crawl-review
+          path: crawl-output/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  prepare-favicons:
+    name: "5. Prepare favicon assets (manual)"
+    needs: tests
+    if: needs.tests.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.task == 'favicon'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Generate favicon sizes from original artwork
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          source = Path("Penguinlogo.png")
+          output = Path("favicon-preview")
+          output.mkdir(exist_ok=True)
+          with Image.open(source) as original:
+              if original.format != "PNG":
+                  raise SystemExit("Penguinlogo.png is not a PNG file.")
+              if original.size != (1024, 1024):
+                  raise SystemExit(f"Expected original 1024x1024 artwork, got {original.size}.")
+              image = original.convert("RGBA")
+              for size, filename in [
+                  (32, "favicon-32.png"),
+                  (180, "apple-touch-icon.png"),
+                  (192, "icon-192.png"),
+                  (512, "icon-512.png"),
+              ]:
+                  image.resize((size, size), Image.Resampling.LANCZOS).save(output / filename, format="PNG", optimize=True)
+              image.save(output / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+          print("Generated favicon files from the original artwork without cropping or recolouring.")
+          PY
+      - name: Save approved 512px icon to repository
+        run: |
+          cp favicon-preview/icon-512.png icon-512.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+Hasankhanniazi@users.noreply.github.com"
+          git add icon-512.png
+          if git diff --cached --quiet; then
+            echo "icon-512.png is already up to date."
+          else
+            git commit -m "Add PenguPengu 512px app icon"
+            git push
+          fi
+      - name: Upload favicon preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pengupengu-favicon-preview
+          path: favicon-preview/
+          if-no-files-found: error
