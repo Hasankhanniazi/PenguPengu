@@ -4,6 +4,8 @@ run-name: PenguPengu — ${{ github.event_name }} — ${{ github.ref_name }}
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - ".github/workflows/search-tests.yml"
   pull_request:
   workflow_dispatch:
     inputs:
@@ -35,6 +37,7 @@ jobs:
   tests:
     name: "1. Tests — search, source permissions and crawler"
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -50,13 +53,11 @@ jobs:
     needs: tests
     if: needs.tests.result == 'success' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'deploy'))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pengupengu-github-pages
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
