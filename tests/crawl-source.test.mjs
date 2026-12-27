@@ -40,7 +40,7 @@ test("quarantines obvious explicit adult metadata", async () => {
     wait: async () => {}
   });
   assert.equal(result.collected, 0);
-  assert.equal(result.quarantined, 1);
+  assert.equal(result.quarantined.length, 1);
 });
 
 test("caps a crawl at the experiment maximum", async () => {
