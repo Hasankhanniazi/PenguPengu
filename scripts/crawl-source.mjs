@@ -74,6 +74,14 @@ function hasNoIndexDirective(html, headers) {
   return /\b(noindex|none)\b/i.test(header + "," + meta);
 }
 
+function hasNoFollowDirective(html, headers) {
+  const header = headers?.get?.("x-robots-tag") || "";
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+  const meta = metaTags.filter(tag => /name\s*=\s*(['"])(robots|googlebot)\1/i.test(tag))
+    .map(tag => tag.match(/content\s*=\s*(['"])(.*?)\1/i)?.[2] || "").join(",");
+  return /\b(nofollow|none)\b/i.test(header + "," + meta);
+}
+
 function safetyReview(title, description, html) {
   // Inspect visible text for screening only; do not store full page text.
   const visibleText = cleanText(html).toLowerCase();
@@ -159,7 +167,7 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     lastRequestAt = Date.now();
     if ([401, 403, 429].includes(response.status)) { stoppedReason = "access-denied-or-rate-limited"; break; }
     if (response.status >= 500) { stoppedReason = "server-error"; break; }
-    if (response.status >= 300 && response.status < 400) { stoppedReason = "redirect-not-followed"; break; }
+    if (response.status >= 300 && response.status < 400) continue;
     if (!response.ok) continue;
     const type = response.headers?.get?.("content-type") || "";
     if (!/text\/html|application\/xhtml\+xml/i.test(type)) continue;
@@ -172,9 +180,10 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
     // A source's noindex/none instruction is respected even if robots.txt allows fetching.
     if (hasNoIndexDirective(html, response.headers)) continue;
     const article = isArticlePage(html, current, metadata.description);
+    const followLinks = !hasNoFollowDirective(html, response.headers);
     let canonicalOrigin = "";
     try { canonicalOrigin = new URL(metadata.url).origin; } catch { /* Invalid canonical URL. */ }
-    if (article && metadata.title && canonicalOrigin === base.origin) {
+    if (article && metadata.title && canonicalOrigin === base.origin && canonicalKey(metadata.url) === canonicalKey(current) && !pages.some(page => canonicalKey(page.url) === canonicalKey(metadata.url))) {
       const safety = safetyReview(metadata.title, metadata.description, html);
       const record = {
         title: metadata.title,
@@ -187,6 +196,7 @@ export async function crawlApprovedSource(source, experiment, options = {}) {
       else quarantined.push({ ...record, reason: safety.reason });
     }
 
+    if (!followLinks) continue;
     for (const link of extractLinks(html, current, base.origin)) {
       const linkKey = canonicalKey(link);
       if (!queued.has(linkKey) && queue.length < MAX_QUEUE) {
