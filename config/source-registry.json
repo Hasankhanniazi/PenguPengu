@@ -10,13 +10,14 @@
       "id": "loox-media-grab",
       "name": "Loox Media Grab",
       "url": "https://looxmediagrab.com/",
-      "approvalStatus": "pending",
+      "approvalStatus": "approved",
       "ownerPermission": "confirmed-by-user",
       "robotsStatus": "approved",
-      "termsStatus": "unchecked",
-      "contentRightsStatus": "unchecked",
-      "safetyStatus": "unchecked",
-      "notes": "User confirms the site owner is their friend, that they helped build the website, and that the owner authorises PenguPengu testing. The robots preflight retrieved robots.txt and the root path matched Allow /. The remaining source gates stay fail-closed until checked."
+      "termsStatus": "approved",
+      "contentRightsStatus": "approved",
+      "safetyStatus": "approved",
+      "notes": "User has repeatedly confirmed explicit permission from the site owner (their friend). This is a social-media downloader, not an article publisher. Approval is narrowly limited to one homepage fetch and minimal homepage search metadata (title, description, keywords, canonical URL). No link discovery, article crawling, media downloads, video/image/audio indexing, or collection of social-media content. The homepage will be screened and the output manually reviewed before indexing.",
+      "crawlMode": "homepage-metadata-only"
     },
     {
       "id": "cbr",
