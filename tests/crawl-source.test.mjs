@@ -142,3 +142,22 @@ test("does not index a page whose canonical URL points to another page", async (
   });
   assert.equal(result.collected, 0);
 });
+
+test("homepage-metadata-only sources collect just the homepage and never discover links", async () => {
+  const homepageSource = { ...source, crawlMode: "homepage-metadata-only" };
+  const html = '<title>Loox Media Grab</title><meta name="description" content="A social media downloader."><meta name="keywords" content="downloader, social media"><a href="/privacy">Privacy</a><a href="/tools">Tools</a>';
+  const requested = [];
+  const result = await crawlApprovedSource(homepageSource, { maximumApprovedPages: 100 }, {
+    robotsResult,
+    fetchImpl: async url => {
+      requested.push(url);
+      return { ok: true, status: 200, headers: { get: key => key === "content-type" ? "text/html" : null }, text: async () => html };
+    },
+    wait: async () => {}
+  });
+  assert.equal(result.status, "completed");
+  assert.equal(result.visited, 1);
+  assert.equal(result.collected, 1);
+  assert.equal(result.pages[0].title, "Loox Media Grab");
+  assert.deepEqual(requested, ["https://example.test/"]);
+});
