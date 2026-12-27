@@ -9,7 +9,7 @@ This is an operational permission register, not legal advice or a blanket legal 
 
 | # | Source | Current status | Findings / next condition |
 |---|---|---|---|
-| 1 | https://looxmediagrab.com/ | OWNER PERMISSION REPORTED; ROBOTS/TERMS CHECK PENDING | User reports the site owner/friend has authorised use. Before fetching, confirm permission covers automated requests and search indexing of public pages; inspect robots.txt, terms, content and safety. |
+| 1 | https://looxmediagrab.com/ | OWNER PERMISSION REPORTED; ROBOTS ALLOWS ROOT; TERMS/RIGHTS REVIEW PENDING | User reports the site owner/friend has authorised use. Live GitHub Actions preflight retrieved robots.txt and the rule matching / was Allow /. No crawl-delay was supplied. This is not blanket approval: confirm permission scope, terms, content rights and safety before fetching pages. |
 | 2 | https://www.cbr.com/ | BLOCKED PENDING WRITTEN PERMISSION | CBR is a Valnet publication. Valnet's current Terms of Use prohibit automated crawling/spidering and scraping/extraction without applicable permission. |
 | 3 | https://comicbook.com/ | BLOCKED PENDING WRITTEN PERMISSION / CLARIFICATION | Terms restrict use of site materials beyond personal or educational purposes without express written consent. Obtain permission explicitly covering automated search indexing and displayed metadata/snippets. |
 | 4 | https://www.ign.com/ | BLOCKED PENDING WRITTEN PERMISSION | IGN is listed under Ziff Davis. Its terms restrict robots/spiders and automated crawling, scraping, harvesting, extraction and indexing except where expressly permitted. |
@@ -19,7 +19,14 @@ This is an operational permission register, not legal advice or a blanket legal 
 | 8 | https://fictionhorizon.com/ | REVIEW REQUIRED | Terms page found, but permission for automated search crawling/indexing is not established. Verify current robots.txt and relevant terms. |
 | 9 | https://myanimelist.net/ | SEARCH-INDEXING EXCEPTION REPORTED; VERIFY LIVE OFFICIAL TERMS + ROBOTS | Third-party reproduction of terms reports a search-indexing exception to direct users to MAL with attribution and prominent direct links. Verify live official terms and robots.txt before activation. If confirmed, index only permitted public search-result metadata; do not collect profiles, forums, comments, messages or user data. No AI training. |
 | 10 | https://gamerant.com/ | BLOCKED PENDING WRITTEN PERMISSION | Game Rant is a Valnet publication. Valnet's current terms prohibit automated crawling/spidering and scraping/extraction without applicable permission. |
-| 11 | https://comicrealmreports.blogspot.com/ | OWNER PERMISSION REPORTED; BLOGGER ROBOTS/SETTINGS CHECK PENDING | User states this is their own former entertainment blog and grants PenguPengu permission to use it for this search-engine test. Check Blogger robots.txt, blog search visibility settings, public page accessibility, terms and content rights before fetching. Restrict to public posts the user owns or is authorised to license. |
+| 11 | https://comicrealmreports.blogspot.com/ | OWNER PERMISSION REPORTED; BLOGGER ROBOTS STATUS UNKNOWN; CONTENT RIGHTS REVIEW PENDING | User states this is their own former entertainment blog and grants PenguPengu permission to use it for this search-engine test. Live preflight requested /robots.txt and Blogger returned HTTP 404. Our strict checker treats this as unknown/blocked; it does not prove Blogger forbids crawling or grant permission. Check Blogger search visibility/settings, platform terms and rights for each post before fetching. |
+
+## Owner-authorised candidates: live robots-only preflight
+
+GitHub Actions workflow run 1 completed successfully on 2026-12-27. It checked only the two owner-authorised candidate domains, sequentially, and did not fetch article pages.
+
+- Loox Media Grab: robots.txt retrieval succeeded; the rule matching the root path was Allow /. No crawl-delay was reported. Its registry robots gate is marked approved, but the source itself remains pending until terms, permission scope, content rights and safety checks pass.
+- Comic Realm Reports: Blogger returned HTTP 404 for /robots.txt. The checker intentionally treats every non-success response as unknown/blocked. This is a conservative PenguPengu policy, not a claim that HTTP 404 itself is a robots disallow. Check Blogger's official terms and blog settings; do not treat the missing file as permission.
 
 ## Explicitly excluded from this experiment
 
@@ -61,6 +68,6 @@ Wikimedia's official API guidance requires a meaningful User-Agent with contact 
 
 ## Review outcome
 
-Two owner-authorised test candidates have been reported: Loox Media Grab (friend's site) and Comic Realm Reports (user's former blog). Both still require robots.txt, platform settings/terms, and content-scope checks before the first request. Anime Corner, Anime Trending, Fiction Horizon and MyAnimeList require further verification. CBR, ScreenRant, Game Rant and IGN remain blocked pending written permission; ComicBook.com remains blocked pending written permission or clarification.
+Two owner-authorised test candidates have been reported: Loox Media Grab (friend's site) and Comic Realm Reports (user's former blog). The live robots-only check succeeded for Loox and returned an allow rule for the root path. Blogger returned HTTP 404 for Comic Realm Reports' robots.txt, so the project's strict checker keeps that robots gate unknown/blocked. Neither source is approved for article crawling yet: terms, permission scope, content rights and safety checks remain. Anime Corner, Anime Trending, Fiction Horizon and MyAnimeList require further verification. CBR, ScreenRant, Game Rant and IGN remain blocked pending written permission; ComicBook.com remains blocked pending written permission or clarification.
 
 The crawler must read an explicit source allowlist and fail closed for any source not marked approved. Do not begin broad crawling simply because a domain is listed here.
