@@ -1,9 +1,9 @@
-import { searchDocuments } from "./search-engine.mjs";
+import { searchDocuments, searchWebsiteDirectory } from "./search-engine.mjs";
 const $ = id => document.getElementById(id);
 const input=$("q"), clear=$("clear"), resultsList=$("results-list"), resultsStatus=$("results-status");
 const menuToggle=$("menu-toggle"), menuPanel=$("menu-panel"), themeSelect=$("theme-select");
 const isResultsPage=Boolean(resultsList);
-let searchIndex=[], indexState="loading";
+let searchIndex=[], websiteDirectory=[], indexState="loading";
 function closeMenu(){if(!menuPanel||!menuToggle)return;menuPanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open menu");}
 if(menuToggle&&menuPanel){
  menuToggle.addEventListener("click",()=>{const opening=menuPanel.hidden;menuPanel.hidden=!opening;menuToggle.setAttribute("aria-expanded",String(opening));menuToggle.setAttribute("aria-label",opening?"Close menu":"Open menu");});
@@ -25,7 +25,10 @@ function renderResults(query){
  if(indexState==="error"){resultsStatus.textContent="We couldn't load the search index. Please try again later.";return;}
  if(!query){resultsStatus.textContent="Enter a search to explore PenguPengu.";return;}
  if(searchIndex.length===0){resultsStatus.textContent="Our search index is ready to be filled. We're preparing the first approved collection.";return;}
- const matches=searchDocuments(searchIndex,query,20);
+ const pageMatches=searchDocuments(searchIndex,query,20);
+ const homepageMatches=searchWebsiteDirectory(websiteDirectory,query,10);
+ const seen=new Set();
+ const matches=[...homepageMatches,...pageMatches].filter(match=>{const parsed=new URL(match.url);const key=parsed.origin+parsed.pathname; if(seen.has(key))return false;seen.add(key);return true;}).slice(0,20);
  if(!matches.length){resultsStatus.textContent="No matching pages were found in our current index. Try different words.";return;}
 resultsStatus.textContent="";
  for(const match of matches){
@@ -41,12 +44,21 @@ resultsStatus.textContent="";
   site.append(name,address);identity.append(site);
   const title=document.createElement("a");title.className="result-title";title.href=match.url;title.target="_self";title.textContent=match.title;
   const snippet=document.createElement("p");snippet.className="result-snippet";snippet.textContent=match.snippet;
-  item.append(identity,title,snippet);resultsList.append(item);
+  if(match.resultType==="homepage"){const label=document.createElement("span");label.className="homepage-result-label";label.textContent="Website homepage";item.append(identity,title,label,snippet);}
+  else item.append(identity,title,snippet);
+  resultsList.append(item);
  }
 }
 async function loadSearchIndex(){
- try{const response=await fetch("./search-index.json",{cache:"no-cache"});if(!response.ok)throw new Error(`Index request failed: ${response.status}`);const data=await response.json();if(data.schemaVersion!==1||!Array.isArray(data.documents))throw new Error("Unsupported search index format");searchIndex=data.documents;indexState="ready";}
- catch(error){console.error("PenguPengu search index:",error);indexState="error";}
+ try{
+  const [indexResponse,directoryResponse]=await Promise.all([fetch("./search-index.json",{cache:"no-cache"}),fetch("./website-directory.json",{cache:"no-cache"})]);
+  if(!indexResponse.ok)throw new Error("Index request failed: "+indexResponse.status);
+  const data=await indexResponse.json();
+  if(data.schemaVersion!==1||!Array.isArray(data.documents))throw new Error("Unsupported search index format");
+  searchIndex=data.documents;
+  if(directoryResponse.ok){const directory=await directoryResponse.json();if(directory.schemaVersion===1&&Array.isArray(directory.entries))websiteDirectory=directory.entries;}
+  indexState="ready";
+ } catch(error){console.error("PenguPengu search data:",error);indexState="error";}
  if(isResultsPage)renderResults(new URLSearchParams(location.search).get("q")?.trim().slice(0,200)||"");
 }
 if(input&&clear){
