@@ -25,7 +25,7 @@ The first data/indexing test is intentionally small:
 
 Before crawling, verify the source's crawl rules and permissions. The 100-page target is a test limit, not permission to ignore a website's restrictions.
 
-## Suggested processing flow
+## First search-engine implementation\n\nThe first implementation uses a versioned static JSON index (`search-index.json`) and browser-side ranking. The browser downloads the index, then matches queries locally without sending each query to a search API. This is a small test architecture, not the final architecture for a large web index. The initial index is empty until the approved 100-page collection is crawled and reviewed.\n\nEach indexed document should contain a title, canonical URL, source name, description, keywords, extracted text, and a positive safety-review flag. The frontend must reject unsafe or malformed records, render text safely, show clear loading/error/empty states, and never claim results exist when the index is empty.\n\n## Suggested processing flow
 
 1. **Source allowlist:** approved domains, permitted paths, excluded paths, page cap, language, and crawl schedule.
 2. **Crawler:** fetch only permitted public pages at a respectful rate.

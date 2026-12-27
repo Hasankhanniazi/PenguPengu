@@ -29,7 +29,7 @@ We aim to keep development and operation free by using open-source software and 
 
 ## Current stage
 
-**Stage 1 — Frontend design.** The first deliverable is a polished, responsive homepage inspired by the simplicity of familiar search engines, with an original ocean-and-penguin scene. Search submission will initially use placeholder behaviour; a real index comes later.
+**Stage 2 — First search engine implementation.** The responsive homepage now has a browser-side search interface and a versioned JSON index format. The index starts empty; real results will appear only after approved pages have been crawled, screened, and indexed.
 
 ---
 

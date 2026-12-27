@@ -63,8 +63,9 @@
       </div>
     </form>
   <section id="results" aria-live="polite" hidden>
-    <h2></h2>
-    <p>PenguPengu can’t show results yet. This is a design preview, and our own search index hasn’t been built.</p>
+    <h2 id="results-heading"></h2>
+    <p id="results-status" role="status"></p>
+    <ol id="results-list" class="results-list"></ol>
     <a href="#" id="back">Back to the homepage</a>
   </section>
   </div>
@@ -85,6 +86,6 @@
   <p>More settings will be available as PenguPengu develops.</p>
   <form method="dialog"><button class="dialog-close">Close</button></form>
 </dialog>
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>

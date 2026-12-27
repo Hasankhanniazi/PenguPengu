@@ -58,8 +58,8 @@ This roadmap records the intended development order. We will complete and review
 
 ## Stage 4 — Search results and quality improvements
 
-- [ ] Connect the frontend search form to PenguPengu's own search service.
-- [ ] Present clear result titles, snippets, source names, and destination links.
+- [x] Connect the frontend search form to the first browser-side search engine and versioned JSON index.
+- [x] Present clear result titles, snippets, source names, and destination links.
 - [ ] Improve ranking using relevance, page quality, freshness, language, and duplicate/spam suppression.
 - [ ] Test empty searches, spelling variations, no-result queries, and mobile layouts.
 - [ ] Make limitations transparent when the index does not contain an answer.
