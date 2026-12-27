@@ -65,3 +65,36 @@ test("stops immediately when the host returns 429", async () => {
   assert.equal(result.stoppedReason, "access-denied-or-rate-limited");
   assert.equal(result.collected, 0);
 });
+
+
+test("quarantines adult terms found in visible page text, not only metadata", async () => {
+  const html = '<title>Entertainment story</title><meta property="og:type" content="article"><article><p>Unrelated intro.</p><p>This page promotes hentai and nude adult material.</p></article>';
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 100 }, {
+    robotsResult,
+    fetchImpl: async () => ({ ok: true, status: 200, headers: { get: () => "text/html" }, text: async () => html }),
+    wait: async () => {}
+  });
+  assert.equal(result.collected, 0);
+  assert.equal(result.quarantined.length, 1);
+});
+
+test("does not collect pages marked noindex in robots meta", async () => {
+  const html = '<title>Private search-excluded article</title><meta name="robots" content="noindex,follow"><meta property="og:type" content="article"><article></article>';
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 100 }, {
+    robotsResult,
+    fetchImpl: async () => ({ ok: true, status: 200, headers: { get: () => "text/html" }, text: async () => html }),
+    wait: async () => {}
+  });
+  assert.equal(result.collected, 0);
+  assert.equal(result.quarantined.length, 0);
+});
+
+test("does not collect pages marked noindex by X-Robots-Tag", async () => {
+  const html = '<title>Search-excluded article</title><meta property="og:type" content="article"><article></article>';
+  const result = await crawlApprovedSource(source, { maximumApprovedPages: 100 }, {
+    robotsResult,
+    fetchImpl: async () => ({ ok: true, status: 200, headers: { get: key => key === "content-type" ? "text/html" : key === "x-robots-tag" ? "noindex" : null }, text: async () => html }),
+    wait: async () => {}
+  });
+  assert.equal(result.collected, 0);
+});
