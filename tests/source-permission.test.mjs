@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { parseRobotsTxt, evaluateRobotsTxt, canCrawlSource, checkRobotsTxt } from "../source-permission.mjs";
 
 test("parses robots groups and comments", () => {
@@ -42,4 +43,16 @@ test("treats robots fetch errors and 404 as unknown and blocked", async () => {
   const missing = await checkRobotsTxt("https://example.com", { fetchImpl: async () => ({ ok: false, status: 404 }) });
   assert.equal(missing.status, "unknown");
   assert.equal(missing.allowed, false);
+});
+
+test("source registry is valid and contains all eleven candidates", async () => {
+  const registry = JSON.parse(await readFile(new URL("../config/source-registry.json", import.meta.url), "utf8"));
+  assert.equal(registry.sources.length, 11);
+  assert.equal(registry.experiment.maximumApprovedPages, 100);
+});
+
+test("Wikipedia remains explicitly excluded and no candidate is pre-approved", async () => {
+  const registry = JSON.parse(await readFile(new URL("../config/source-registry.json", import.meta.url), "utf8"));
+  assert.ok(registry.excludedSources.some(source => source.name === "Wikipedia"));
+  assert.ok(registry.sources.every(source => source.approvalStatus !== "approved"));
 });
