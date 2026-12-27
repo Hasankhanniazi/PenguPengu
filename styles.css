@@ -90,3 +90,8 @@ dialog::backdrop{background:rgba(32,33,36,.35)}
  .search-result{padding-bottom:14px;margin-bottom:14px}
  .result-title{font-size:17px}
 }
+
+.results-page #results{position:static;top:auto;left:auto;width:100%;margin:0;padding:0;border:0;border-radius:0;text-align:left;overflow:visible}
+.results-page #results h2{display:none}
+.results-page #results a{color:#1a73e8}
+:root[data-theme="dark"] .results-page #results a{color:#8ab4f8}
