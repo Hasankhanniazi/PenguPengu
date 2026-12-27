@@ -2,9 +2,9 @@ name: PenguPengu Search Tests
 on:
   push:
     branches: ["main"]
-    paths: ["search-engine.mjs","tests/**",".github/workflows/search-tests.yml"]
+    paths: ["search-engine.mjs","source-permission.mjs","tests/**",".github/workflows/search-tests.yml"]
   pull_request:
-    paths: ["search-engine.mjs","tests/**",".github/workflows/search-tests.yml"]
+    paths: ["search-engine.mjs","source-permission.mjs","tests/**",".github/workflows/search-tests.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run search-engine tests
-        run: node --test tests/search-engine.test.mjs
+      - name: Run search-engine and source-permission tests
+        run: node --test tests/*.test.mjs
