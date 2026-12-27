@@ -109,7 +109,7 @@ async function checkRobotsTxt(sourceUrl, options = {}) {
     }
     const text = await response.text();
     const result = evaluateRobotsTxt(text, sourceUrl, userAgent);
-    return { status: "checked", ...result, robotsUrl };
+    return { status: "checked", ...result, robotsUrl, robotsText: text };
   } catch (error) {
     return { status: "unknown", allowed: false, reason: "robots-fetch-failed", error: error?.name || "Error" };
   }
