@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results - PenguPengu</title>
+<meta name="description" content="Search the web with PenguPengu, an independent search engine focused on privacy and safety.">
+<link rel="icon" type="image/png" href="Penguinlogo.png">
+<link rel="stylesheet" href="styles.css?v=results-layout-1">
+</head>
+<body class="results-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="peng" viewBox="0 0 60 80"><path fill="#183C4B" d="M30 2C13 2 9 19 9 34 1 45 0 57 4 60c3 1 5-4 7-8 0 15 7 24 19 24s19-9 19-24c2 4 4 9 7 8 4-3 3-15-5-26C51 19 47 2 30 2Z"/><path fill="#fff" d="M30 19c-4-7-15-6-15 4 0 6 2 8 1 14-4 8-5 17-1 25 6 13 24 13 30 0 4-8 3-17-1-25-1-6 1-8 1-14 0-10-11-11-15-4Z"/><path fill="#F39A42" d="M23 30q7-5 14 0-3 8-7 8t-7-8Z"/></symbol></svg>
+<header class="results-header">
+<a class="small-brand" href="./" aria-label="PenguPengu home"><img src="pengupengulogo.png" alt="PenguPengu"></a>
+<form id="search" class="results-search" role="search" action="results.html" method="get"><div class="field">
+<input id="q" name="q" type="search" aria-label="Search PenguPengu" placeholder="Search privately" autocomplete="off" enterkeyhint="search" maxlength="200">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<button type="submit" class="search-submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+</div></form>
+<nav class="results-nav" aria-label="Settings"><button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="menu-panel" id="menu-panel" hidden>
+<button type="button" data-open="about">About</button><button type="button" data-open="privacy">Privacy</button><button type="button" data-open="settings">Settings</button><div class="menu-divider" role="separator"></div><label class="theme-control" for="theme-select"><span>Theme</span><select id="theme-select" aria-label="Choose theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></label></div></nav>
+</header>
+<main class="results-main"><section id="results" aria-live="polite">
+<p id="results-status" class="results-status" role="status">Loading search results…</p>
+<ol id="results-list" class="results-list"></ol>
+</section></main>
+<dialog id="about" aria-labelledby="about-t"><h2 id="about-t">About PenguPengu</h2><img class="about-penguin" src="Penguinlogo.png" alt="PenguPengu penguin artwork"><p>PenguPengu is an independent search engine in the making, designed to be friendly for families and careful with privacy. We plan to build our own search index.</p><form method="dialog"><button class="dialog-close">Close</button></form></dialog>
+<dialog id="privacy" aria-labelledby="privacy-t"><h2 id="privacy-t">Privacy in this preview</h2><p>This page has no trackers or analytics and does not send your search anywhere. Search words are included in the results-page address and may appear in this browser’s history.</p><form method="dialog"><button class="dialog-close">Close</button></form></dialog>
+<dialog id="settings" aria-labelledby="settings-t"><h2 id="settings-t">Settings</h2><p>More settings will be available as PenguPengu develops.</p><form method="dialog"><button class="dialog-close">Close</button></form></dialog>
+<script type="module" src="script.js"></script>
+</body></html>
